@@ -1,0 +1,26 @@
+name: ArenaStream - refresh public data
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: arenastream-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 arenastream/refresh_data.py
+      - name: Save updated public snapshots
+        run: |
+          git add arenastream/data/*.json.gz
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "ArenaStream: refresh public data"
+          git pull --rebase
+          git push

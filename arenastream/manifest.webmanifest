@@ -1,0 +1,1 @@
+{"name": "ArenaStream", "short_name": "ArenaStream", "start_url": "./", "display": "standalone", "background_color": "#090e17", "theme_color": "#090e17", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}], "scope": "./"}
