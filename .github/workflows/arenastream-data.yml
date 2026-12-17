@@ -1,5 +1,10 @@
 name: ArenaStream - refresh public data
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/arenastream-data.yml'
+      - 'arenastream/refresh_data.py'
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
